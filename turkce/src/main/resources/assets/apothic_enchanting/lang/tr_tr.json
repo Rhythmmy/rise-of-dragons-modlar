@@ -1,0 +1,8 @@
+{
+  "apothic_enchanting:max_eterna.desc": "Bir Enchanting Table'da kullanabileceğiniz en yüksek Eterna miktarı.",
+  "block.apothic_enchanting.apothic_enchanting_table.desc": "Enchanting Table'ın dekoratif bir çeşididir.",
+  "block.apothic_enchanting.raven_enchanting_table.desc": "Temel büyüleme istatistiklerini elle özelleştirmenizi sağlar.",
+  "item.apothic_enchanting.flimsy_ender_lead.desc": "Hayvanları yakalayıp taşımanızı sağlar.",
+  "item.apothic_enchanting.ender_lead.desc": "Çoğu varlığı yakalayıp taşımanızı sağlar.",
+  "item.apothic_enchanting.occult_ender_lead.desc": "Çoğu varlığı yakalayıp taşımanızı ve onları Mob Spawner'lara bağlamanızı sağlar."
+}

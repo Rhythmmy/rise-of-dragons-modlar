@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.riseofdragons.turkce.berkbrain.mixin",
+  "plugin": "com.riseofdragons.turkce.TurkceMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AiLanguageMixin",
+    "BerkBrainMessagesMixin",
+    "AiErrorHelpMixin",
+    "BreedingCapabilitiesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

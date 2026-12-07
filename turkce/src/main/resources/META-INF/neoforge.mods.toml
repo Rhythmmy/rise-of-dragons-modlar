@@ -1,0 +1,272 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="riseofdragons_turkce"
+version="3.0.0"
+displayName="Rise of Dragons Türkçe"
+authors="Rise of Dragons"
+description='''Rise of Dragons mod paketinin bütün Türkçe çevirileri tek jar'da: Book of Dragons, BerkBrain, Simply Swords, Iron's Spells, Cataclysm, Relics, Chronomancy, Quark, Jade ve daha fazlası. BerkBrain ejderhaları yapay zekâyla Türkçe konuşur, BerkBrain mesajları Türkçe görünür ve yabani yuva çökmesi düzeltilir. BerkBrain dil ayarı "english" kalmalıdır. Ana modların dosyalarını değiştirmez.'''
+
+[[dependencies.riseofdragons_turkce]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="bookofdragons"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="berkbrain"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="berksforge"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="dragonglider"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="morealbinos"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="riderwingsuits"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="irons_spellbooks"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="cataclysm_spellbooks"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="chronomancy"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="gametechbcs_spellbooks"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="gtbcs_spell_lib"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="aces_spell_utils"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="cataclysm"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="gtbcs_cataclysmic_uis"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="simplycataclysm"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="relics"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="morerelics"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="reliquified_irons_spells_and_spellbooks"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="reliquified_lenders_cataclysm"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="alexsmobs"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="alexsdelight"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="naturalist"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="farmersdelight"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="wldthreefoldcompat"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="simplyswords"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="simplymore"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="sophisticatedbackpacks"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="sophisticatedstorage"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="sophisticatedcore"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="enchdesc"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="apothic_enchanting"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="apothic_attributes"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="advancement_additions"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="neoforge"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.riseofdragons_turkce]]
+    modId="minecraft"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mixins]]
+    config="riseofdragons_turkce.mixins.json"

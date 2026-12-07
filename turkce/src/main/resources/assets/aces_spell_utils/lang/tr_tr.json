@@ -1,0 +1,15 @@
+{
+  "attribute.aces_spell_utils.mana_steal.desc": "Verilen hasara bağlı olarak hedeften mana çalar.",
+  "attribute.aces_spell_utils.mana_rend.desc": "Hedefin azami manasına bağlı olarak verilen hasarı artırır.",
+  "attribute.aces_spell_utils.goliath_slayer.desc": "Bosslara karşı ek hasar verir.",
+  "attribute.aces_spell_utils.hunger_steal.desc": "Yakın dövüş isabetinde açlık puanı çalar.",
+  "attribute.aces_spell_utils.spell_res_penetration.desc": "Hedefin büyü direncinin belirli bir yüzdesini yok sayar.",
+  "attribute.aces_spell_utils.evasive.desc": "Hasar aldıktan sonraki dokunulmazlık süresini uzatır.",
+  "attribute.aces_spell_utils.magic_damage_crit_chance.desc": "Büyü saldırılarıyla kritik vuruş yapma şansı.",
+  "attribute.aces_spell_utils.magic_damage_crit_damage.desc": "Büyü saldırılarındaki kritik vuruşların hasar çarpanı.",
+  "attribute.aces_spell_utils.magic_projectile_crit_chance.desc": "Büyü mermisi saldırılarıyla kritik vuruş yapma şansı.",
+  "attribute.aces_spell_utils.magic_projectile_crit_damage.desc": "Büyü mermisi saldırılarındaki kritik vuruşların hasar çarpanı.",
+  "attribute.aces_spell_utils.magic_projectile_damage.desc": "Spell Projectile saldırılarının hasar çarpanı.",
+  "attribute.aces_spell_utils.life_recovery.desc": "İsabet ettiğinde azami canının belirli bir yüzdesini iyileştirir.",
+  "attribute.aces_spell_utils.vigor_reap.desc": "Yakın dövüş isabetinde eksik canının belirli bir yüzdesini geri kazandırır."
+}

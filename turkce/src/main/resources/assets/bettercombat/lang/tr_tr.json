@@ -1,0 +1,8 @@
+{
+  "attribute.name.generic.attack_range": "Saldırı Menzili",
+  "item.held.two_handed": "İki Elli",
+  "keybinds.bettercombat.feint": "Aldatma",
+  "keybinds.bettercombat.toggle_mine_with_weapons": "Silahla kazmayı aç/kapat",
+  "hud.bettercombat.mine_with_weapons_on": "Silahla kazma: Evet",
+  "hud.bettercombat.mine_with_weapons_off": "Silahla kazma: Hayır"
+}

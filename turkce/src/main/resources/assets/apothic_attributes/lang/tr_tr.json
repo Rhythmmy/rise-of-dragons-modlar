@@ -1,0 +1,7 @@
+{
+  "attribute.name.player.entity_interaction_range.desc": "Varlıklarla kaç blok uzaklıktan etkileşime girebileceğinizi belirler.",
+  "attribute.name.generic.gravity.desc": "Yere doğru ivmelenme miktarı (blok/s²).",
+  "attribute.name.player.block_interaction_range.desc": "Bloklarla kaç blok uzaklıktan etkileşime girebileceğinizi belirler.",
+  "attribute.name.generic.step_height.desc": "Zıplamadan çıkabileceğiniz basamak yüksekliği (blok cinsinden).",
+  "apothic_attributes:cooldown_reduction.desc": "Tetiklenen yeteneklerin ve etkilerin bekleme süresini azaltır. Bekleme süreleri ⌛ simgesiyle gösterilir."
+}

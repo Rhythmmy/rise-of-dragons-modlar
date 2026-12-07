@@ -1,0 +1,15 @@
+{
+  "text.puffish_skills.skills": "Yetenekler",
+  "text.puffish_skills.points_left": "Kalan puan: ",
+  "text.puffish_skills.buy_point": "Puan satın al",
+  "tooltip.puffish_skills.current_level": "Mevcut seviye: %s",
+  "tooltip.puffish_skills.experience_progress": "Tecrübe: %s/%s (%s%%)",
+  "tooltip.puffish_skills.to_next_level": "Sonraki seviyeye: %s",
+  "tooltip.puffish_skills.earned_points": "Kazanılan puan: %s",
+  "tooltip.puffish_skills.spent_points": "Harcanan puan: %s",
+  "tooltip.puffish_skills.cost": "Bedel: %s",
+  "category.puffish_skills.skills": "Yetenekler",
+  "key.puffish_skills.open": "Yetenek Ağacını Aç",
+  "chat.puffish_skills.new_point": "Yeni bir yetenek puanın var. Yetenek ağacını açmak için %s tuşuna bas.",
+  "gamerule.puffish_skills:announceNewPoints": "Yeni yetenek puanlarını duyur"
+}
