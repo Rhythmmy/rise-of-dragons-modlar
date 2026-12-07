@@ -1,0 +1,22 @@
+Rise of Dragons Görev Kitabı 1.0.0
+==================================
+
+Ne var?
+- 1000 görev, 11 bölüm. Hepsi otomatik takip edilir, elle işaretleme yok.
+- Toplam ödül 358.470 XP (300. seviye).
+- Kitaba sağ tık: kapaklar dönerek açılır (yakut parlar, kilit tıklar).
+- O tuşu: kitap animasyonsuz, anında açılır. (Kontroller menüsünden değiştirilebilir.)
+- Sol: bölümler. Bölüm bitince ikon çerçevesi bronzdan altına döner.
+- Orta: görev ağacı. Fare tekerleği ya da sürükleyerek kaydır.
+- Sağ: görev ayrıntısı. "İpucunu göster" ya da "?" ile ipucu açılır.
+  Hedef yuvasına tıklayınca JEI tarifi açılır (JEI kuruluysa).
+- Takip: "Takip et" düğmesi ya da ağaçta göreve sağ tık. En fazla 3 görev.
+  Takip paneli yalnızca envanter açıkken sol üstte görünür.
+- Görev bitince sağdan kayan bildirim gelir.
+
+Kurulum
+- Jar'ı mods klasörüne at. Eski RiseOfDragons-GorevKitabi-0.x jar'ını sil.
+- İlerleme dünyaya kaydedilir; eski ilerlemedeki aynı kimlikli görevler korunur.
+
+Ayar dosyası
+- config/riseofdragons-client.properties : takip edilen görevler.
