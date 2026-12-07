@@ -1,0 +1,20 @@
+{
+  "riseofdragons_eklentiler.escort.start": "%s yanında uçuyor. Havada düdüğü çal, seni yakalasın.",
+  "riseofdragons_eklentiler.catch.start": "%s sana doğru dalıyor!",
+  "riseofdragons_eklentiler.catch.done": "%s seni havada yakaladı!",
+  "riseofdragons_eklentiler.catch.missed": "%s sana yetişemedi...",
+  "riseofdragons_eklentiler.catch.busy": "%s şu an birini taşıyor.",
+  "key.riseofdragons_eklentiler.whistle": "Ejderha Düdüğünü Çal",
+  "key.categories.riseofdragons_eklentiler": "Rise of Dragons Eklentiler",
+  "riseofdragons_eklentiler.configuration.title": "Rise of Dragons Eklentiler Ayarları",
+  "riseofdragons_eklentiler.configuration.whistleAnywhere": "Düdük her yerde çalışsın",
+  "riseofdragons_eklentiler.configuration.whistleAnywhere.tooltip": "Çatı altında, mağarada ve suda da düdük çalışır. Ejderha gelebildiği yere kadar gelir.",
+  "riseofdragons_eklentiler.configuration.glow": "Gece parlaması",
+  "riseofdragons_eklentiler.configuration.glow.tooltip": "Ejderhaların desenleri ve gözleri karanlıkta fosforlu yanar.",
+  "riseofdragons_eklentiler.configuration.glowBrightness": "Parlama gücü",
+  "riseofdragons_eklentiler.configuration.glowBrightness.tooltip": "0.2 çok hafif, 1.0 normal, 1.5 çok parlak.",
+  "riseofdragons_eklentiler.configuration.glowEyes": "Gözler parlasın",
+  "riseofdragons_eklentiler.configuration.glowEyes.tooltip": "Her ejderhanın gözleri karanlıkta hafifçe yanar.",
+  "riseofdragons_eklentiler.configuration.rageGlow": "Savaşta parlama güçlensin",
+  "riseofdragons_eklentiler.configuration.rageGlow.tooltip": "Ejderha savaşırken ya da hasar alınca parlaması güçlenir, nefes tipindeyse hızlanır."
+}

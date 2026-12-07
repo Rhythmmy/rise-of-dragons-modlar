@@ -1,0 +1,14 @@
+RISE OF DRAGONS EKLENTILER 1.0.0
+
+Icindekiler:
+1. Evcillestirme: yere et at, ejderha yer; eti atan kisi 3 kez elden besler, ejderha baglanir.
+2. Duduk ve yakalama:
+   - Duduk her yerde calisir (cati, magara, su). Ejderha gelebildigi yere kadar gelir.
+   - Rider's Gear kiyafetiyle ejderhandan atlarsan / dusersen ejderhan 3-4 blok yaninda ucar.
+   - Havada dudugu calarsan altina dalar, seni yumusakca sirtina alir.
+   - Kisayol tusu: H (duduk envanterde olsun yeter). Ayarlar > Kontroller'den degistirilebilir.
+3. Gece parlamasi: desenler ve gozler karanlikta fosforlu yanar; sabit / nefes / titresim tipleri.
+4. Pencayle tasima Book of Dragons'ta zaten var: ejderhayla ucarken X tusu (basili tut = uzan, bas = birak).
+
+Ayarlar: Mods menusu > Rise of Dragons Eklentiler > Config.
+Fikir kaynagi: BoD: Night Fury Expanded (Rosl1ng, MIT lisansi).

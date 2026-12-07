@@ -5,7 +5,7 @@ Rise of Dragons mod paketi için yazdığımız modlar. Her klasör ayrı bir mo
 | Klasör | Mod | Durum |
 |---|---|---|
 | `turkce/` | Rise of Dragons Türkçe (bütün çeviriler + BerkBrain Türkçe) | hazır |
-| `eklentiler/` | Rise of Dragons Eklentiler | sırada |
+| `eklentiler/` | Rise of Dragons Eklentiler (evcilleştirme, düdük ve eşlik, gece parlaması) | hazır |
 | `gorev_kitabi/` | Rise of Dragons Görev Kitabı | sırada |
 
 Jar almak için: **Actions** sekmesi → ilgili iş → en son yeşil tikli çalışma → **Artifacts**.

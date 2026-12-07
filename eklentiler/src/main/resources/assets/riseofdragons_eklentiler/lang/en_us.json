@@ -1,0 +1,20 @@
+{
+  "riseofdragons_eklentiler.escort.start": "%s flies beside you. Blow the whistle in the air to be caught.",
+  "riseofdragons_eklentiler.catch.start": "%s dives towards you!",
+  "riseofdragons_eklentiler.catch.done": "%s caught you in mid-air!",
+  "riseofdragons_eklentiler.catch.missed": "%s couldn't reach you in time...",
+  "riseofdragons_eklentiler.catch.busy": "%s is carrying someone right now.",
+  "key.riseofdragons_eklentiler.whistle": "Blow Dragon Whistle",
+  "key.categories.riseofdragons_eklentiler": "Rise of Dragons Add-ons",
+  "riseofdragons_eklentiler.configuration.title": "Rise of Dragons Add-ons Settings",
+  "riseofdragons_eklentiler.configuration.whistleAnywhere": "Whistle works anywhere",
+  "riseofdragons_eklentiler.configuration.whistleAnywhere.tooltip": "The whistle also works under roofs, in caves and in water. The dragon comes as close as it can.",
+  "riseofdragons_eklentiler.configuration.glow": "Night glow",
+  "riseofdragons_eklentiler.configuration.glow.tooltip": "Dragon markings and eyes glow in the dark.",
+  "riseofdragons_eklentiler.configuration.glowBrightness": "Glow strength",
+  "riseofdragons_eklentiler.configuration.glowBrightness.tooltip": "0.2 faint, 1.0 normal, 1.5 very bright.",
+  "riseofdragons_eklentiler.configuration.glowEyes": "Glowing eyes",
+  "riseofdragons_eklentiler.configuration.glowEyes.tooltip": "Every dragon's eyes glow softly in the dark.",
+  "riseofdragons_eklentiler.configuration.rageGlow": "Stronger glow in combat",
+  "riseofdragons_eklentiler.configuration.rageGlow.tooltip": "The glow gets stronger while the dragon fights or is hurt; breathing glows speed up."
+}

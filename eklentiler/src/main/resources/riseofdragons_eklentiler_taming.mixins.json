@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.riseofdragons.taming.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DragonBaseProgressMixin",
+    "FeedingComponentMixin",
+    "FeedingInteractionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.riseofdragons.eklentiler.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DragonWhistleMixin",
+    "WhistleStableMixin"
+  ],
+  "client": [
+    "FaunaRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

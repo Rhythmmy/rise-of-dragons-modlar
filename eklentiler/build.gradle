@@ -1,0 +1,28 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = project.mod_version
+group = 'com.riseofdragons'
+base { archivesName = 'RiseOfDragons-Eklentiler' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Book of Dragons ve FAUNA siniflarinin yalnizca imzalari (stubs). Jar'a girmez.
+sourceSets {
+    stubs
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.stubs)
+    mods {
+        riseofdragons_eklentiler { sourceSet(sourceSets.main) }
+    }
+}
+
+dependencies {
+    compileOnly sourceSets.stubs.output
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
