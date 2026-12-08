@@ -24,7 +24,8 @@ public final class TrackerPanel {
         return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen;
     }
 
-    public static void render(GuiGraphics g, Screen screen) {
+    /** Paneli cizer, altinin yuksekligini dondurur (bildirimler onun altindan baslar). */
+    public static float render(GuiGraphics g, Screen screen) {
         List<QuestBook.Quest> rows = new ArrayList<>();
         for (String id : ClientConfig.pinned) {
             QuestBook.Quest q = QuestBook.get(id);
@@ -33,13 +34,12 @@ public final class TrackerPanel {
             }
         }
         if (rows.isEmpty()) {
-            return;
+            return 4;
         }
         int n = Math.min(3, rows.size());
         int h = 24 + n * 30 + 6;
-        // envanterin solunda yer yoksa kucult
-        float room = (screen.width - 176) / 2F - 8;
-        float s = Math.max(0.5F, Math.min(1F, room / W));
+        // arayuz olceginden bagimsiz kucuk boy (bildirimle ayni)
+        float s = QuestToast.scale();
         RenderSystem.enableBlend();
         g.pose().pushPose();
         g.pose().translate(4, 4, 400);
@@ -72,6 +72,7 @@ public final class TrackerPanel {
             y += 30;
         }
         g.pose().popPose();
+        return 4 + h * s + 4;
     }
 
     private static String trim(String s, int max) {

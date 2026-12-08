@@ -1,4 +1,4 @@
-Rise of Dragons Görev Kitabı 1.0.0
+Rise of Dragons Görev Kitabı 1.0.1
 ==================================
 
 Ne var?
@@ -10,13 +10,21 @@ Ne var?
 - Orta: görev ağacı. Fare tekerleği ya da sürükleyerek kaydır.
 - Sağ: görev ayrıntısı. "İpucunu göster" ya da "?" ile ipucu açılır.
   Hedef yuvasına tıklayınca JEI tarifi açılır (JEI kuruluysa).
-- Takip: "Takip et" düğmesi ya da ağaçta göreve sağ tık. En fazla 3 görev.
+- J tuşu: görevin üstündeyken basınca istediği eşyanın tarifi açılır.
+  Boss öldür, biyom bul gibi eşyasız görevlerde "Bu görevin tarifi yok" yazar.
+- Takip: "Takip et" düğmesi ya da ağaçta göreve sağ tık; tekrar sağ tık takibi bırakır. En fazla 3 görev.
   Takip paneli yalnızca envanter açıkken sol üstte görünür.
-- Görev bitince sağdan kayan bildirim gelir.
+- Görev bitince sol üstte soldan kayarak bildirim gelir, sonra sola kayarak gider.
+
+1.0.1 düzeltmeleri
+- Yan panellerdeki kopuk yazılar ve çizgili resimler düzeltildi.
+- Takip listesi yeni dosyada (eski kayıtlar okunmaz, kendiliğinden takip biter).
+- Takip paneli ve bildirim %60 küçüldü, arayüz ölçeğinden bağımsız.
+- Tık ve kitap sesleri %30 yükseltildi.
 
 Kurulum
 - Jar'ı mods klasörüne at. Eski RiseOfDragons-GorevKitabi-0.x jar'ını sil.
 - İlerleme dünyaya kaydedilir; eski ilerlemedeki aynı kimlikli görevler korunur.
 
 Ayar dosyası
-- config/riseofdragons-client.properties : takip edilen görevler.
+- config/riseofdragons-takip.properties : takip edilen görevler.

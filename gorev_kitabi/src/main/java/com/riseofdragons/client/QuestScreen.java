@@ -148,7 +148,7 @@ public class QuestScreen extends Screen {
         }
         if (!soundPlayed) {
             soundPlayed = true;
-            play(SoundEvents.BOOK_PUT, 1.0F, 0.9F);
+            play(SoundEvents.BOOK_PUT, 1.0F, 1.0F);
         }
     }
 
@@ -222,6 +222,74 @@ public class QuestScreen extends Screen {
         return new int[]{done, all};
     }
 
+    private static final java.util.Set<String> ITEM_TASKS = java.util.Set.of(
+            "has", "distinct", "all", "wear", "armor", "place", "use");
+    private static final java.util.Set<String> ITEM_STATS = java.util.Set.of("crafted", "picked_up", "used", "mined");
+
+    /** Tarifi acilacak esya: yalnizca gercekten esya isteyen gorevlerde; boss oldur, biyom bul gibi gorevlerde null. */
+    static String recipeItem(QuestBook.Quest q) {
+        if (q.item != null && !q.item.isEmpty() && Draw.exists(q.item)) {
+            return q.item;
+        }
+        if (q.task == null || q.task.items == null) {
+            return null;
+        }
+        boolean itemTask = ITEM_TASKS.contains(q.task.type)
+                || ("stat".equals(q.task.type) && ITEM_STATS.contains(q.task.stat));
+        if (!itemTask) {
+            return null;
+        }
+        for (String first : q.task.items) {
+            if (first.indexOf(':') > 0 && !first.contains("*") && !first.startsWith("#") && !first.contains("|")
+                    && Draw.exists(first)) {
+                return first;
+            }
+        }
+        return null;
+    }
+
+    private void showRecipe(QuestBook.Quest q) {
+        String id = recipeItem(q);
+        if (id == null) {
+            notice("Bu görevin tarifi yok");
+            return;
+        }
+        if (JeiBridge.show(Draw.stack(id, 1))) {
+            click();
+        } else {
+            notice("Tarif için JEI gerekli");
+        }
+    }
+
+    private String noticeText;
+    private long noticeUntil;
+
+    private void notice(String text) {
+        noticeText = text;
+        noticeUntil = System.currentTimeMillis() + 1600;
+        Minecraft.getInstance().getSoundManager().play(
+                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 0.6F, 0.33F));
+    }
+
+    private void renderNotice(GuiGraphics g) {
+        long left = noticeUntil - System.currentTimeMillis();
+        if (noticeText == null || left <= 0) {
+            return;
+        }
+        float a = Math.min(1F, left / 300F);
+        int w = Draw.font().width(noticeText) + 16;
+        int x = (width - w) / 2;
+        int y = height - 34;
+        int alpha = Math.round(a * 230) << 24;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 1400);
+        g.fill(x, y, x + w, y + 18, alpha | 0x1C130C);
+        g.fill(x, y, x + w, y + 1, alpha | 0x8A6A30);
+        g.fill(x, y + 17, x + w, y + 18, alpha | 0x8A6A30);
+        g.drawString(Draw.font(), noticeText, x + 8, y + 5, (Math.max(4, Math.round(a * 255)) << 24) | 0xF0C878, false);
+        g.pose().popPose();
+    }
+
     /** Hedef yuvasinda gosterilecek esya: gorevin istedigi ilk duz esya, yoksa gorev ikonu. */
     private static String goalItem(QuestBook.Quest q) {
         if (q.item != null && !q.item.isEmpty()) {
@@ -258,7 +326,7 @@ public class QuestScreen extends Screen {
                 glint = (float) Math.sin(Math.PI * (t - T_FADE) / (double) (T_GLINT - T_FADE));
                 if (!clicked && t > (T_FADE + T_GLINT) / 2) {
                     clicked = true;
-                    play(SoundEvents.LEVER_CLICK, 1.35F, 0.45F);
+                    play(SoundEvents.LEVER_CLICK, 1.35F, 0.6F);
                 }
             }
             float tr = 180 - (180 - TH0) * ease((t - T_GLINT) / (float) T_DOOR);
@@ -291,6 +359,7 @@ public class QuestScreen extends Screen {
         }
         renderTransparentBackground(g);
         pendingItemTooltip = null;
+        recipeHover = null;
         float tl = st[0];
         float tr = st[1];
         float alpha = st[3];
@@ -352,6 +421,7 @@ public class QuestScreen extends Screen {
             g.pose().popPose();
         }
         Draw.color(1F, 1F, 1F, 1F);
+        renderNotice(g);
 
         g.pose().pushPose();
         g.pose().translate(0, 0, 1300);
@@ -424,6 +494,7 @@ public class QuestScreen extends Screen {
                 }
             } else {
                 wingShade = bright;
+                wingMode = true;
                 wingAlpha = alpha;
                 wingHinge = hx;
                 ResourceLocation tex = side < 0 ? LEFT : RIGHT;
@@ -459,6 +530,7 @@ public class QuestScreen extends Screen {
             }
             g.flush();
         } finally {
+            wingMode = false;
             g.pose().popPose();
             Draw.color(1F, 1F, 1F, 1F);
             mv.popMatrix();
@@ -467,6 +539,38 @@ public class QuestScreen extends Screen {
     }
 
     private float wingShade = 1F;
+    private boolean wingMode;
+
+    /**
+     * Egik panellerde parsomen, cerceve, yazi ve esya ayni derinlikte ust uste binince ekran karti
+     * hangisinin onde oldugunu karistiriyordu (kopuk harfler, cizgili resimler). Her cizim biraz one alinir.
+     */
+    private void lift(GuiGraphics g) {
+        if (wingMode) {
+            g.pose().translate(0, 0, 2);
+        }
+    }
+
+    private void text(GuiGraphics g, String s, float x, float y, float size, int color, boolean shadow, int align) {
+        lift(g);
+        Draw.text(g, s, x, y, size, color, shadow, align);
+    }
+
+    private void para(GuiGraphics g, String s, float x, float y, float w, float h, float size, int color,
+                      boolean shadow) {
+        lift(g);
+        Draw.paragraph(g, s, x, y, w, h, size, color, shadow);
+    }
+
+    private void item(GuiGraphics g, ItemStack stack, float x, float y, float size, boolean deco) {
+        lift(g);
+        Draw.item(g, stack, x, y, size, deco);
+    }
+
+    private void fill(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {
+        lift(g);
+        g.fill(x0, y0, x1, y1, color);
+    }
     private float wingAlpha = 1F;
     private float wingHinge = SL;
 
@@ -652,11 +756,11 @@ public class QuestScreen extends Screen {
                 blit(g, BAND, 128, Math.round(cy - 22), 326, 42, 0, 0, 326, 42, 326, 42);
             } else {
                 if (hov) {
-                    g.fill(136, Math.round(cy - 18), 448, Math.round(cy + 18), 0x1E3A1A08);
+                    fill(g,136, Math.round(cy - 18), 448, Math.round(cy + 18), 0x1E3A1A08);
                 }
                 if (i < n - 1 && i + 1 != chapterIndex) {
                     shade(290);
-                    g.fill(140, Math.round(cy + 19), 443, Math.round(cy + 20), 0x50503418);
+                    fill(g,140, Math.round(cy + 19), 443, Math.round(cy + 20), 0x50503418);
                 }
             }
             shade(162);
@@ -665,22 +769,22 @@ public class QuestScreen extends Screen {
             int countColor = sel ? GOLD : INK_SOFT;
             shade(201);
             float ns = Draw.fit(c.numeral, 2.0F, 34);
-            Draw.text(g, c.numeral, 201, cy - 4 * ns, ns, textColor, sel, 1);
+            text(g, c.numeral, 201, cy - 4 * ns, ns, textColor, sel, 1);
             shade(330);
             String count = cnt[0] + " / " + cnt[1];
             float s = 1.9F;
             float maxW = 205;
             if (Draw.font().width(c.title) * s <= maxW) {
-                Draw.text(g, c.title, 240, cy - 15, s, textColor, sel, 0);
-                Draw.text(g, count, 240, cy + 1, s * 0.92F, countColor, sel, 0);
+                text(g, c.title, 240, cy - 15, s, textColor, sel, 0);
+                text(g, count, 240, cy + 1, s * 0.92F, countColor, sel, 0);
             } else {
                 int cut = c.title.lastIndexOf(' ');
                 String a = cut > 0 ? c.title.substring(0, cut) : c.title;
                 String b = cut > 0 ? c.title.substring(cut + 1) : "";
-                Draw.text(g, a, 240, cy - 15, Draw.fit(a, s, maxW), textColor, sel, 0);
+                text(g, a, 240, cy - 15, Draw.fit(a, s, maxW), textColor, sel, 0);
                 float sb = Math.min(s, maxW * 0.6F / Math.max(1, Draw.font().width(b)));
-                Draw.text(g, b, 240, cy + 1, sb, textColor, sel, 0);
-                Draw.text(g, count, 444, cy + 1, s * 0.92F, countColor, sel, 2);
+                text(g, b, 240, cy + 1, sb, textColor, sel, 0);
+                text(g, count, 444, cy + 1, s * 0.92F, countColor, sel, 2);
             }
         }
     }
@@ -717,30 +821,30 @@ public class QuestScreen extends Screen {
         // baslik
         shade(1244);
         blit(g, TITLE_FRAME, 1209, 279, 70, 61, 0, 0, 70, 61, 70, 61);
-        Draw.item(g, icon, 1244, 309.5F, 2.3F, false);
+        item(g, icon, 1244, 309.5F, 2.3F, false);
         shade(1400);
         float ts = Draw.fit(q.title, 2.45F, 262);
-        Draw.text(g, q.title, 1283, 311 - 4 * ts, ts, INK, false, 0);
+        text(g, q.title, 1283, 311 - 4 * ts, ts, INK, false, 0);
 
         // sahne: duvardaki cerceve
         shade(1380);
         blit(g, SCENE, 1213, 346, 333, 112, 0, 0, 333, 112, 333, 112);
-        Draw.item(g, icon, 1381, 402.5F, 2.2F, false);
+        item(g, icon, 1381, 402.5F, 2.2F, false);
         if (hintShown) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 450);
-            g.fill(1221, 353, 1538, 451, 0xE81C130C);
-            g.fill(1221, 353, 1538, 354, 0xFF8A6A30);
-            g.fill(1221, 450, 1538, 451, 0xFF8A6A30);
-            Draw.text(g, "İpucu", 1232, 359, 1.6F, GOLD, true, 0);
+            fill(g,1221, 353, 1538, 451, 0xE81C130C);
+            fill(g,1221, 353, 1538, 354, 0xFF8A6A30);
+            fill(g,1221, 450, 1538, 451, 0xFF8A6A30);
+            text(g, "İpucu", 1232, 359, 1.6F, GOLD, true, 0);
             String hint = q.hint == null || q.hint.isEmpty() ? "Bu görev için ipucu yok." : q.hint;
-            Draw.paragraph(g, hint, 1232, 377, 296, 68, 1.65F, CREAM, false);
+            para(g, hint, 1232, 377, 296, 68, 1.65F, CREAM, false);
             g.pose().popPose();
         }
 
         // aciklama
         shade(1380);
-        Draw.paragraph(g, q.desc, 1218, 472, 320, 58, 1.75F, INK, false);
+        para(g, q.desc, 1218, 472, 320, 58, 1.75F, INK, false);
 
         // takip ve ipucu dugmeleri
         boolean pinned = ClientConfig.isPinned(q.id);
@@ -759,7 +863,7 @@ public class QuestScreen extends Screen {
         String trackText = done ? "Tamamlandı" : pinned ? "Takibi bırak"
                 : full ? "Takip dolu (3/3)" : "Takip et";
         float bs = Draw.fit(trackText, 1.6F, 130);
-        Draw.text(g, trackText, 1294, 549 - 4 * bs, bs, trackOn ? CREAM : 0xB0A090, true, 1);
+        text(g, trackText, 1294, 549 - 4 * bs, bs, trackOn ? CREAM : 0xB0A090, true, 1);
 
         boolean hovHint = in(fmx, fmy, 1374, 534, 1544, 564);
         shade(1459);
@@ -771,14 +875,14 @@ public class QuestScreen extends Screen {
         shade(1459);
         String hintText = hintShown ? "İpucunu gizle" : "İpucunu göster";
         float hs = Draw.fit(hintText, 1.6F, 150);
-        Draw.text(g, hintText, 1459, 549 - 4 * hs, hs, CREAM, true, 1);
+        text(g, hintText, 1459, 549 - 4 * hs, hs, CREAM, true, 1);
 
         // gorev hedefleri
         shade(1338);
         blit(g, PLAQUE_GOALS, 1214, 572, 247, 37, 0, 0, 247, 37, 247, 37);
-        Draw.text(g, "Görev Hedefleri", 1338, 590 - 4 * 1.7F, 1.7F, CREAM, true, 1);
+        text(g, "Görev Hedefleri", 1338, 590 - 4 * 1.7F, 1.7F, CREAM, true, 1);
         shade(1488);
-        g.fill(1463, 589, 1512, 591, 0x90402810);
+        fill(g,1463, 589, 1512, 591, 0x90402810);
         shade(1530);
         boolean hovQ = in(fmx, fmy, 1514, 575, 1546, 604);
         if (hovQ) {
@@ -796,9 +900,9 @@ public class QuestScreen extends Screen {
         blit(g, SLOT, 1229, 616, 62, 61, 0, 0, 62, 61, 62, 61);
         shade(1260);
         ItemStack goalStack = Draw.stack(goalItem(q), 1);
-        Draw.item(g, goalStack, 1260, 646.5F, 2.3F, false);
+        item(g, goalStack, 1260, 646.5F, 2.3F, false);
         shade(1400);
-        Draw.paragraph(g, q.goal, 1297, 618, 205, 52, 1.6F, INK, false);
+        para(g, q.goal, 1297, 618, 205, 52, 1.6F, INK, false);
 
         int need = Math.max(1, q.task.count);
         int have = done ? need : Math.min(need, ClientState.count(q.id));
@@ -807,12 +911,12 @@ public class QuestScreen extends Screen {
         blit(g, BAR, 1295, 674, 160, 19, 0, 0, 160, 19, 160, 19);
         int fw = Math.round(147 * frac);
         if (fw > 0) {
-            g.fill(1300, 678, 1300 + fw, 688, 0xFF4E9A26);
-            g.fill(1300, 678, 1300 + fw, 680, 0xFF8CD458);
-            g.fill(1300, 686, 1300 + fw, 688, 0xFF2E6A16);
+            fill(g,1300, 678, 1300 + fw, 688, 0xFF4E9A26);
+            fill(g,1300, 678, 1300 + fw, 680, 0xFF8CD458);
+            fill(g,1300, 686, 1300 + fw, 688, 0xFF2E6A16);
         }
         shade(1480);
-        Draw.text(g, have + " / " + need, 1459, 683 - 4 * 1.6F, Draw.fit(have + " / " + need, 1.6F, 86),
+        text(g, have + " / " + need, 1459, 683 - 4 * 1.6F, Draw.fit(have + " / " + need, 1.6F, 86),
                 GREEN, false, 0);
 
         shade(1380);
@@ -821,22 +925,24 @@ public class QuestScreen extends Screen {
         // oduller
         shade(1292);
         blit(g, PLAQUE_REWARDS, 1214, 736, 156, 37, 0, 0, 156, 37, 156, 37);
-        Draw.text(g, "Ödüller", 1292, 754 - 4 * 1.7F, 1.7F, CREAM, true, 1);
+        text(g, "Ödüller", 1292, 754 - 4 * 1.7F, 1.7F, CREAM, true, 1);
         if (done) {
             shade(1460);
-            Draw.text(g, "Tamamlandı", 1460, 754 - 4 * 1.7F, 1.7F, GREEN, false, 1);
+            text(g, "Tamamlandı", 1460, 754 - 4 * 1.7F, 1.7F, GREEN, false, 1);
         }
         shade(1334);
         blit(g, XPBOX, 1233, 776, 202, 51, 0, 0, 202, 51, 202, 51);
         String xp = "+" + q.xp + " XP";
-        Draw.text(g, xp, 1288, 801 - 4 * 2.0F, Draw.fit(xp, 2.0F, 135), XP_GREEN, true, 0);
+        text(g, xp, 1288, 801 - 4 * 2.0F, Draw.fit(xp, 2.0F, 135), XP_GREEN, true, 0);
 
         if (in(fmx, fmy, 1209, 279, 1279, 340) || hovSlot) {
             pendingItemTooltip = hovSlot ? goalStack : icon;
+            recipeHover = q;
         }
     }
 
     private ItemStack pendingItemTooltip;
+    private QuestBook.Quest recipeHover;
 
     // ---------------------------------------------------------------- ipucu kutusu (agac uzerinde)
 
@@ -849,8 +955,10 @@ public class QuestScreen extends Screen {
         lines.add(Component.literal(status).withStyle(st -> st.withColor(done ? 0x80F03C : 0xE6DCC8)));
         lines.add(Component.literal("+" + q.xp + " XP").withStyle(st -> st.withColor(0x80FF20)));
         if (!done) {
-            lines.add(Component.literal(ClientConfig.isPinned(q.id) ? "Sağ tık: takibi bırak" : "Sağ tık: takip et")
-                    .withStyle(st -> st.withColor(0x9A8C78)));
+            lines.add(Component.literal((ClientConfig.isPinned(q.id) ? "Sağ tık: takibi bırak" : "Sağ tık: takip et")
+                    + "  ·  " + ClientInit.recipeKeyName() + ": tarif").withStyle(st -> st.withColor(0x9A8C78)));
+        } else {
+            lines.add(Component.literal(ClientInit.recipeKeyName() + ": tarif").withStyle(st -> st.withColor(0x9A8C78)));
         }
         g.renderComponentTooltip(Draw.font(), lines, mouseX, mouseY);
     }
@@ -877,6 +985,8 @@ public class QuestScreen extends Screen {
             if (n != null && !ClientState.done(n.quest().id)) {
                 if (ClientConfig.toggle(n.quest().id)) {
                     click();
+                } else {
+                    notice("En fazla 3 görev takip edilebilir");
                 }
                 return true;
             }
@@ -912,9 +1022,7 @@ public class QuestScreen extends Screen {
                     return true;
                 }
                 if (in(f[0], f[1], 1229, 616, 1291, 677)) {
-                    if (JeiBridge.show(Draw.stack(goalItem(q), 1))) {
-                        click();
-                    }
+                    showRecipe(q);
                     return true;
                 }
             }
@@ -1025,6 +1133,13 @@ public class QuestScreen extends Screen {
             onClose();
             return true;
         }
+        if (ClientInit.isRecipeKey(keyCode, scanCode)) {
+            QuestBook.Quest q = hovered != null ? hovered : recipeHover;
+            if (q != null) {
+                showRecipe(q);
+            }
+            return true;
+        }
         switch (keyCode) {
             case GLFW.GLFW_KEY_UP -> scroll -= 40;
             case GLFW.GLFW_KEY_DOWN -> scroll += 40;
@@ -1057,11 +1172,11 @@ public class QuestScreen extends Screen {
         if (animated && phase == Phase.OPEN) {
             phase = Phase.CLOSING;
             phaseStart = System.currentTimeMillis();
-            play(SoundEvents.BOOK_PUT, 0.85F, 0.9F);
+            play(SoundEvents.BOOK_PUT, 0.85F, 1.0F);
             return;
         }
         if (phase == Phase.OPEN) {
-            play(SoundEvents.BOOK_PUT, 0.85F, 0.9F);
+            play(SoundEvents.BOOK_PUT, 0.85F, 1.0F);
             super.onClose();
         }
     }
@@ -1078,14 +1193,16 @@ public class QuestScreen extends Screen {
     }
 
     /** Item ve yazi cizimi karistirmayi kapatabildigi icin her dokudan once acilir. */
-    private static void blit(GuiGraphics g, ResourceLocation t, int x, int y, int w, int h, float u, float v, int uw,
-                             int vh, int tw, int th) {
+    private void blit(GuiGraphics g, ResourceLocation t, int x, int y, int w, int h, float u, float v, int uw,
+                      int vh, int tw, int th) {
+        lift(g);
         RenderSystem.enableBlend();
         g.blit(t, x, y, w, h, u, v, uw, vh, tw, th);
     }
 
     private static void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(
+                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F, 0.33F));
     }
 
     private static void play(net.minecraft.sounds.SoundEvent sound, float pitch, float volume) {
